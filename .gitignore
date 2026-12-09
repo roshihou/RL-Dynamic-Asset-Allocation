@@ -221,3 +221,38 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-specific exclusion rules
+
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Local market data and research outputs
+data/
+results/
+outputs/
+prices.csv
+prices_v2.csv
+daily_nav.csv.gz
+trades.csv.gz
+signal_weeks.csv
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE and temporary files
+.vscode/
+.idea/
+*.log
+*.tmp
+*.zip
+.DS_Store
+Thumbs.db
