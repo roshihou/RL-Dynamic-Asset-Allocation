@@ -32,14 +32,16 @@ Slots can map to the same target at grid points or allocation boundaries. The ro
 
 ```mermaid
 flowchart TD
-    A["Financial price series"] --> B["Weekly market features"]
-    B --> C["State and action construction"]
-    C --> D["Empirical reward and transition estimation"]
-    D --> E["Bellman value iteration"]
-    E --> F["Continuous-holding policy execution"]
-    F --> G["Walk-forward backtesting"]
-    G --> H["Paired statistical evaluation"]
+    A["ETF prices"] --> B["Features"]
+    B --> C["State/action"]
+    C --> D["Estimate MDP"]
+    D --> E["Value iterate"]
+    E --> F["Policy"]
+    F --> G["Backtest"]
+    G --> H["Paired stats"]
 ```
+
+The pipeline constructs weekly market features and state–action spaces, estimates empirical rewards and transitions, solves the Bellman equations, executes policies at continuous portfolio weights, and evaluates walk-forward backtests using paired statistical comparisons.
 
 ## Mathematical Framework
 
@@ -57,11 +59,13 @@ $$
 
 The myopic rule scores actions by their smoothed expected one-period reward, $Q_{\mathrm{myopic}}(s,a)=\tilde r(s,a)$. The multi-period rule uses $\gamma=0.95$ and solves
 
-$$
-Q^*(s,a)=\tilde r(s,a)+\gamma\sum_{s'}\tilde P(s'\mid s,a)V^*(s'),
-\qquad
-V^*(s)=\max_a Q^*(s,a).
-$$
+```math
+Q^{\ast}(s,a)=\tilde{r}(s,a)+\gamma\sum_{s^{\prime}}\tilde{P}(s^{\prime}\mid s,a)V^{\ast}(s^{\prime})
+```
+
+```math
+V^{\ast}(s)=\max_{a} Q^{\ast}(s,a)
+```
 
 One interpolation assigns the next drifted holding to adjacent grid states when estimating transitions. A second interpolates action scores at the current weight in the simulated portfolio. The [methodology](docs/methodology.md) derives both steps and states when planning can reduce to a one-period decision.
 
